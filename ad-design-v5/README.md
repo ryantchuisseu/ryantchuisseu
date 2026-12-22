@@ -6,7 +6,7 @@ Problème → constat → solution AD Design → réalisations réelles → conf
 ## Contenu du dossier
 | Fichier | Rôle |
 |---|---|
-| `ad-design-v5.mp4` | **Vidéo finale actuelle** : image + musique + effets sonores, **sans voix off** |
+| `ad-design-v5.mp4` | **Vidéo finale actuelle** : image + musique + effets sonores + numéro WhatsApp à l'écran, **sans voix off** |
 | `video_v5_silent.mp4` | Image seule (sert au mixage de la voix) |
 | `planche_contact_v5.jpg` | 40 images clés de toutes les séquences |
 | `fiche_enregistrement_voix.md` | Comment enregistrer la voix (13 phrases, fenêtres, rythme) |

@@ -16,7 +16,7 @@
 | 12 | Logo non déformé | ✅ fichier d'origine, échelle uniforme, jamais étiré |
 
 ## Écarts et points ouverts
-- **Numéro WhatsApp manquant** : la ligne finale affiche « ÉCRIVEZ-NOUS SUR WHATSAPP » faute de numéro réel (rien n'est inventé). À remplacer par `render5.js frames "<numéro>"`.
+- **Numéro WhatsApp** : intégré à l'écran final, « WHATSAPP : +237 6 42 06 63 59 » (numéro fourni par le fondateur ; indicatif +237 ajouté pour le Cameroun). Rendu : `node render5.js frames "+237 6 42 06 63 59"`.
 - **Avis client** : aucun fourni → séquence « Confiance » avec la seule phrase générique et le compteur « 4 réalisations ».
 - **Voix off** : à enregistrer par le fondateur (voir `fiche_enregistrement_voix.md`).
 - **Droits musicaux** : licence Pixabay vérifiée ; publier d'abord en privé avant promotion.
