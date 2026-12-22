@@ -41,11 +41,18 @@ def main():
     vo = np.zeros(n); wins = []
     if a.vo_dir:
         files = sorted([f for f in glob.glob(os.path.join(a.vo_dir, '*')) if re.search(r'\.(mp3|wav|m4a|aac|ogg|flac)$', f, re.I)], key=lambda f: [int(s) if s.isdigit() else s.lower() for s in re.split(r'(\d+)', os.path.basename(f))])
-        if len(files) != len(LINES): sys.exit(f'ERREUR : {len(files)} fichiers trouvés, {len(LINES)} attendus (un par phrase, dans l\'ordre).')
+        nums = [re.match(r'(\d{1,2})', os.path.basename(f)) for f in files]
+        if all(nums):                                           # fichiers numérotés 01…13 : on accepte un sous-ensemble (aperçu avec les phrases déjà enregistrées)
+            byn = {int(m.group(1)): f for m, f in zip(nums, files)}
+        elif len(files) == len(LINES): byn = {i + 1: f for i, f in enumerate(files)}
+        else: sys.exit(f'ERREUR : {len(files)} fichiers non numérotés, {len(LINES)} attendus (nomme-les 01…13).')
+        missing = [i for i in range(1, len(LINES) + 1) if i not in byn]
+        if missing: print('⚠ phrases sans fichier (aperçu partiel) :', ', '.join(f'{i:02d}' for i in missing))
         print(f"{'#':>2} {'fenêtre':>13} {'durée voix':>10} {'démarre à':>10}  verdict"); cursor = 0.0
-        for i, (f, (s, e, txt)) in enumerate(zip(files, LINES), 1):
-            x = trim(decode(f)); d = len(x) / sr; room = e - s - .12; tempo = 1.0
-            if d > room: tempo = min(1.12, d / room); x = trim(decode(f, tempo)); d = len(x) / sr
+        for i, (s, e, txt) in [(k, LINES[k - 1]) for k in sorted(byn)]:
+            f = byn[i]
+            x = trim(decode(f)); d = len(x) / sr; room = e - s + .45; tempo = 1.0       # la voix n'est accélérée que si la phrase dépasse sa fenêtre de plus de 0,45 s
+            if d > room: tempo = min(1.08, d / room); x = trim(decode(f, tempo)); d = len(x) / sr
             x = x * (10 ** (-20 / 20) / (np.sqrt(np.mean(x ** 2)) + 1e-9)); fd = int(.008 * sr); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
             t0 = max(s + .06, cursor); late = t0 - (s + .06); i0 = int(t0 * sr); vo[i0:i0 + len(x)] += x[:n - i0]; cursor = t0 + d + .06   # une phrase trop longue repousse la suivante (rattrapage au premier silence)
             ok = 'OK' if late < .08 and d <= e - t0 + .01 else (f'en retard de {late:.2f}s sur le plan (acceptable < 0,5 s)' if late < .5 else f'TROP EN RETARD ({late:.2f}s) → raccourcis ou redis plus vite')
