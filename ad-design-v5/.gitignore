@@ -1,5 +1,6 @@
-audio/music_v5.wav
+audio/music_*.wav
 audio/source_*
+audio/_tmp.wav
 voix/
 frames/
 *.pyc

@@ -116,8 +116,8 @@ defScene('confiance', 19, 22, { pal: 'violet', trans: 'circle', tx: 540, ty: 900
   const num = el('div', 'abs', 'left:0;width:1080px;top:232px;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff;white-space:nowrap', '<span class="n" style="font-size:180px;color:#ff6f7d">0</span><span style="font-size:56px;margin-left:18px">RÉALISATIONS</span>'); cam.appendChild(num);
   const nn = num.querySelector('.n');
   const txt = new KineticText(cam, { top: 1240, size: 62, lh: 1.02, words: [
-    { t: 'LA CONFIANCE SE', at: 1.0, mode: 'mask', dur: .35, br: 1, out: { at: 2.6, mode: 'left' } }, { t: 'CONSTRUIT', at: 1.18, mode: 'slideL', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET', at: 1.3, mode: 'snap', dur: .3, br: 1, color: CORAL, out: { at: 2.6, mode: 'left' } },
-    { t: 'APRÈS', at: 1.5, mode: 'mask', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET.', at: 1.62, mode: 'punch', dur: .3, color: CORAL, out: { at: 2.6, mode: 'left' } }] });
+    { t: 'LA CONFIANCE SE', at: .7, mode: 'mask', dur: .35, br: 1, out: { at: 2.6, mode: 'left' } }, { t: 'CONSTRUIT', at: .85, mode: 'slideL', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET', at: .97, mode: 'snap', dur: .3, br: 1, color: CORAL, out: { at: 2.6, mode: 'left' } },
+    { t: 'APRÈS', at: 1.15, mode: 'mask', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET.', at: 1.27, mode: 'punch', dur: .3, color: CORAL, out: { at: 2.6, mode: 'left' } }] });
   const us = document.createElementNS(svgNS, 'svg'); us.setAttribute('viewBox', '0 0 1080 1920'); us.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px';
   const up = document.createElementNS(svgNS, 'path'); up.setAttribute('d', 'M300 1440 C460 1424,640 1456,800 1436'); up.setAttribute('pathLength', '1'); up.setAttribute('fill', 'none'); up.setAttribute('stroke', CORAL); up.setAttribute('stroke-width', '9'); up.setAttribute('stroke-linecap', 'round'); us.appendChild(up); cam.appendChild(us);
   return { update(t, u) {
@@ -125,8 +125,8 @@ defScene('confiance', 19, 22, { pal: 'violet', trans: 'circle', tx: 540, ty: 900
     const tp = P(u, .5, .5, E.io3), out = P(u, 2.5, .5, E.io3);
     card.style.opacity = P(u, .2, .3, E.out2) * (1 - out);
     cd.style.transform = `rotateX(${8 * tp * (1 - out)}deg) rotateY(${-14 * tp + out * 90}deg) scale(${lerp(1, 1.02, tp)}) translateY(${-20 * tp}px)`; cd.style.opacity = 1 - out * out;
-    nn.textContent = String(Math.round(4 * P(u, 1.1, .6, E.out3))); tf(num, { s: 1 + .06 * Math.exp(-(u - 1.7) * 9) * (u > 1.7 ? 1 : 0), op: P(u, .5, .3, E.out2) * (1 - out) });
-    txt.update(u); drawPath(up, P(u, 1.9, .4, E.io2)); us.style.opacity = 1 - P(u, 2.6, .2, E.lin);
+    nn.textContent = String(Math.round(4 * P(u, .9, .6, E.out3))); tf(num, { s: 1 + .06 * Math.exp(-(u - 1.7) * 9) * (u > 1.7 ? 1 : 0), op: P(u, .5, .3, E.out2) * (1 - out) });
+    txt.update(u); drawPath(up, P(u, 1.6, .4, E.io2)); us.style.opacity = 1 - P(u, 2.6, .2, E.lin);
     tf(cam, { s: 1 + .03 * P(u, 0, 3, E.lin) });
   } };
 } });

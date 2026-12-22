@@ -20,3 +20,7 @@
 - **Avis client** : aucun fourni → séquence « Confiance » avec la seule phrase générique et le compteur « 4 réalisations ».
 - **Voix off** : à enregistrer par le fondateur (voir `fiche_enregistrement_voix.md`).
 - **Droits musicaux** : licence Pixabay vérifiée ; publier d'abord en privé avant promotion.
+
+## Révision V5b
+- **Lisibilité** : phrase d'accroche formée dès 0,8 s et tenue jusqu'à 1,6 s ; « QUE TROUVE-T-ON ? » formée à 2,45 s ; étiquettes du plan 2 visibles de ≈ 2,5 à 3,5 s ; titre « AD DESIGN » formé 1,4 s → 1,95 s ; phrase « UNE VITRINE POUR VOTRE ACTIVITÉ » tenue ≈ 0,8 s ; phrase de confiance tenue ≈ 1 s.
+- **Musique** : 2 variantes plus posées (A corporate −15,2 LUFS / −1,3 dBTP ; B élégante −15,5 LUFS / −3,7 dBTP), effets ×0,45.

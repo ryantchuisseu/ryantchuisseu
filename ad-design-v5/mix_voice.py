@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 AD Design V5 — mixage audio final.
-  Sans voix :  python3 mix_voice.py
+  Sans voix :  python3 mix_voice.py [--music audio/music_B_elegant.wav]
   Avec voix :  python3 mix_voice.py --vo-dir MES_VOIX        (13 fichiers : 01…13, mp3/wav/m4a, dans l'ordre du script)
-Entrées : video_v5_silent.mp4, audio/music_v5.wav, audio/sfx_v5.wav   Sortie : ad-design-v5.mp4
+Entrées : video_v5_silent.mp4, audio/music_v5.wav, audio/sfx_v5.wav   Sortie : ad-design-v5-final.mp4
 """
 import argparse, glob, os, re, subprocess, sys, tempfile, wave
 import numpy as np
@@ -33,9 +33,11 @@ def band(x, lo, hi):
     X = np.fft.rfft(x, axis=0); fr = np.fft.rfftfreq(len(x), 1 / sr); k = ((fr >= lo) & (fr < hi))[:, None]; return np.fft.irfft(X * k, len(x), axis=0)
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir'); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5.mp4'))
-    ap.add_argument('--music-gain', type=float, default=0.0, help='dB, réglage fin du niveau de la musique'); a = ap.parse_args()
-    n = int(sr * DUR); mu = rd(os.path.join(HERE, 'audio/music_v5.wav'))[0][:n]; sf = rd(os.path.join(HERE, 'audio/sfx_v5.wav'))[0][:n]
+    ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir'); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5-final.mp4'))
+    ap.add_argument('--music-gain', type=float, default=0.0, help='dB, réglage fin du niveau de la musique')
+    ap.add_argument('--music', default=os.path.join(HERE, 'audio/music_A_corporate.wav'), help='piste musicale de 45 s calée sur 120 BPM (A_corporate ou B_elegant)')
+    ap.add_argument('--sfx-gain', type=float, default=0.45, help='niveau des effets sonores (0,45 pour une version plus posée)'); a = ap.parse_args()
+    n = int(sr * DUR); mu = rd(a.music)[0][:n]; sf = rd(os.path.join(HERE, 'audio/sfx_v5.wav'))[0][:n]
     vo = np.zeros(n); wins = []
     if a.vo_dir:
         files = sorted([f for f in glob.glob(os.path.join(a.vo_dir, '*')) if re.search(r'\.(mp3|wav|m4a|aac|ogg|flac)$', f, re.I)], key=lambda f: [int(s) if s.isdigit() else s.lower() for s in re.split(r'(\d+)', os.path.basename(f))])
@@ -68,7 +70,7 @@ def main():
     env = np.clip((DUR - t) / 1.5, 0, 1) * np.clip(t / .01, 0, 1) * 10 ** (a.music_gain / 20)
     mu2 = (low * g(5)[:, None] + mid * g(20)[:, None] + high * g(10)[:, None]) * env[:, None]
     sl, sm, sh = band(sf, 0, 300), band(sf, 300, 4000), band(sf, 4000, 30000); sf = sl + sm * g(12)[:, None] + sh * g(6)[:, None]      # les effets s'effacent aussi sous la voix
-    mix = mu2 + sf * 0.7 + np.stack([vo, vo], 1) * 1.0
+    mix = mu2 + sf * a.sfx_gain + np.stack([vo, vo], 1) * 1.0
     raw = tempfile.mktemp(suffix='.wav')
     with wave.open(raw, 'w') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(mix * 0.5, -1, 1) * 32767).astype('<i2').tobytes())      # marge avant normalisation
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'video_v5_silent.mp4'), '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',

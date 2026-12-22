@@ -6,7 +6,7 @@ Problème → constat → solution AD Design → réalisations réelles → conf
 ## Contenu du dossier
 | Fichier | Rôle |
 |---|---|
-| `ad-design-v5.mp4` | **Vidéo finale actuelle** : image + musique + effets sonores + numéro WhatsApp à l'écran, **sans voix off** |
+| `ad-design-v5b-A_corporate.mp4`, `ad-design-v5b-B_elegant.mp4` | **Versions actuelles** (2 musiques au choix) : image + musique + effets sonores + numéro WhatsApp, **sans voix off** |
 | `video_v5_silent.mp4` | Image seule (sert au mixage de la voix) |
 | `planche_contact_v5.jpg` | 40 images clés de toutes les séquences |
 | `fiche_enregistrement_voix.md` | Comment enregistrer la voix (13 phrases, fenêtres, rythme) |
@@ -44,14 +44,26 @@ node render5.js frames                         # rend les 1350 images (~75 s)
 ffmpeg -framerate 30 -i frames/f_%04d.jpg -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -an video_v5_silent.mp4
 python3 audio/build_music.py                   # reconstruit la musique (télécharge la piste Pixabay)
 python3 audio/build_sfx.py                     # reconstruit les effets sonores
-python3 mix_voice.py                           # sans voix  → ad-design-v5.mp4
+python3 mix_voice.py                           # sans voix  → ad-design-v5-final.mp4
 python3 mix_voice.py --vo-dir voix/            # avec voix  (13 fichiers 01…13)
 node render5.js frames "+237XXXXXXXXX"         # re-rend avec le numéro WhatsApp réel (affiche « WHATSAPP : numéro »)
 ```
 Après `render5.js` avec numéro : réencoder `video_v5_silent.mp4` puis relancer `mix_voice.py`.
 
-## Musique
-« Afro House x Afro Beat | Sport x Travel x Vlog (Tall girl) » — Pixabay (licence Pixabay : gratuit, usage commercial, sans attribution).
-Retouchée : tempo 124 → 120 BPM, énergie dès la 1ʳᵉ seconde, creux puis **drop à 22 s** pour l'arrivée des formules.
-`audio/music_v5.wav` n'est pas versionné (redistribution autonome non autorisée) : `build_music.py` le recrée.
-**Écartée** : « Afro House » d'ArtIssizm, dont l'auteur indique qu'un usage commercial nécessite une licence payante.
+## Musique (révision V5b : moins « dansante »)
+Deux versions plus posées, **même image, même montage, même durée** — à toi de choisir :
+| Version | Piste (Pixabay, licence gratuite usage commercial) | Caractère |
+|---|---|---|
+| `ad-design-v5b-A_corporate.mp4` | Sonican — *Afrobeat Corporate · Lifestyle Drive*, ralentie de 136 à 120 BPM | chaleureuse, rythme afro discret, énergie constante ; la « montée » de 22 s est un filtre qui se ferme puis s'ouvre |
+| `ad-design-v5b-B_elegant.mp4` | BerryDeep — *Fashion Beauty Abstract*, 120 BPM natif | électro lisse et élégante ; sa montée naturelle tombe pile à 22 s (arrivée des formules) |
+Effets sonores adoucis (×0,45). Les fichiers audio ne sont pas versionnés : `python3 audio/build_music_variants.py` les recrée (télécharge les pistes).
+Remplacée : *Afro House x Afro Beat (Tall girl)* (jugée trop dansante). Écartée : « Afro House » d'ArtIssizm (usage commercial sous licence payante, selon l'auteur).
+
+## Révision V5b — lisibilité
+Plusieurs textes passaient trop vite (phrase d'accroche, étiquettes « vos services / offres / coordonnées », titre « AD DESIGN », phrase « une vitrine pour votre activité »). Ils sont maintenant **entièrement formés et immobiles ≈ 0,8 à 1 s** avant de sortir ; les entrées sont un peu plus lentes là où le texte porte le message.
+
+## Mixage final (avec ta voix)
+```bash
+python3 mix_voice.py --vo-dir voix/                                        # musique A par défaut
+python3 mix_voice.py --vo-dir voix/ --music audio/music_B_elegant.wav --out ad-design-v5-final.mp4
+```
