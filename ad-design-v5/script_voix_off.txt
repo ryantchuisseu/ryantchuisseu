@@ -1,6 +1,7 @@
-AD DESIGN — SCRIPT VOIX OFF (V5) — 13 phrases
-Une phrase = un fichier audio (01 à 13). Ne rien ajouter, ne rien changer.
+AD DESIGN — SCRIPT VOIX OFF COMPLET (V5) — 19 phrases, de 0 à 45 s, sans aucun silence
+Une phrase = un fichier audio (01 à 19). Texte exact. Rythme ≈ 3 mots par seconde.
 
+--- PARTIE 1 : l'accroche et les réalisations (0 – 22 s) — déjà enregistrée ---
 01  Vos clients vous cherchent en ligne.
 02  Que trouvent-ils sur vous ?
 03  Ils veulent comprendre votre activité.
@@ -12,8 +13,18 @@ Une phrase = un fichier audio (01 à 13). Ne rien ajouter, ne rien changer.
 09  Formation, présentation, commerce en ligne.
 10  Leur confiance compte pour nous.
 
-(aucune voix de 22 s à 37 s : les 3 formules passent en musique et en texte)
+--- PARTIE 2 : les 3 formules (22 – 37 s) — NOUVEAU ---
+  Formule 1 (22 – 27 s)
+11  Essentiel, dès cent cinquante mille francs CFA.
+12  Un site pro, adapté à votre activité, compatible mobile.
+  Formule 2 (27 – 32 s)
+13  Pro : deux cent mille francs CFA.
+14  Jusqu'à douze pages, logo, domaine et hébergement un an.
+  Formule 3 (32 – 37 s)
+15  Sur mesure, sur devis.
+16  Boutique en ligne, plateforme de formation, espace membres.
 
-11  Votre projet mérite un site professionnel.
-12  À partir de cent cinquante mille francs CFA.
-13  Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.
+--- PARTIE 3 : la fin (37 – 45 s) ---
+17  Votre projet mérite un site professionnel.
+18  À partir de cent cinquante mille francs CFA.
+19  Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.

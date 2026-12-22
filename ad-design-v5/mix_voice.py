@@ -15,6 +15,9 @@ LINES = [
  (7.0, 9.0,  "AD Design crée votre site web."), (9.0, 11.0, "Une vitrine pour votre activité."),
  (11.0, 14.0, "Découvrez quelques-uns de nos projets."), (14.0, 16.0, "Des sites adaptés à différents besoins."),
  (16.0, 19.0, "Formation, présentation, commerce en ligne."), (19.0, 22.0, "Leur confiance compte pour nous."),
+ (22.1, 24.3, "Essentiel, dès cent cinquante mille francs CFA."), (24.3, 27.0, "Un site pro, adapté à votre activité, compatible mobile."),
+ (27.1, 29.0, "Pro : deux cent mille francs CFA."), (29.0, 32.0, "Jusqu'à douze pages, logo, domaine et hébergement un an."),
+ (32.1, 33.9, "Sur mesure, sur devis."), (33.9, 37.0, "Boutique en ligne, plateforme de formation, espace membres."),
  (37.0, 39.4, "Votre projet mérite un site professionnel."), (39.4, 42.0, "À partir de cent cinquante mille francs CFA."),
  (42.0, 45.0, "Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.")]
 
