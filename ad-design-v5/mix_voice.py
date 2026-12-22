@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""
+AD Design V5 — mixage audio final.
+  Sans voix :  python3 mix_voice.py
+  Avec voix :  python3 mix_voice.py --vo-dir MES_VOIX        (13 fichiers : 01…13, mp3/wav/m4a, dans l'ordre du script)
+Entrées : video_v5_silent.mp4, audio/music_v5.wav, audio/sfx_v5.wav   Sortie : ad-design-v5.mp4
+"""
+import argparse, glob, os, re, subprocess, sys, tempfile, wave
+import numpy as np
+sr = 44100; DUR = 45.0; HERE = os.path.dirname(os.path.abspath(__file__))
+# fenêtres de voix (début, fin) en secondes — timeline du cahier des charges
+LINES = [
+ (0.0, 1.5,  "Vos clients vous cherchent en ligne."), (1.5, 3.0,  "Que trouvent-ils sur vous ?"),
+ (3.0, 5.0,  "Ils veulent comprendre votre activité."), (5.0, 7.0,  "Vos services, vos offres, vos coordonnées."),
+ (7.0, 9.0,  "AD Design crée votre site web."), (9.0, 11.0, "Une vitrine pour votre activité."),
+ (11.0, 14.0, "Découvrez quelques-uns de nos projets."), (14.0, 16.0, "Des sites adaptés à différents besoins."),
+ (16.0, 19.0, "Formation, présentation, commerce en ligne."), (19.0, 22.0, "Leur confiance compte pour nous."),
+ (37.0, 40.0, "Votre projet mérite un site professionnel."), (40.0, 42.0, "Écrivez-nous sur WhatsApp."),
+ (42.0, 45.0, "AD Design. Parlons de votre projet.")]
+
+def rd(p):
+    w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768
+    return x.reshape(-1, w.getnchannels()), w.getframerate()
+def decode(path, tempo=1.0):
+    tmp = tempfile.mktemp(suffix='.wav'); af = 'highpass=f=80' + (f',atempo={tempo:.4f}' if abs(tempo - 1) > 1e-3 else '')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-ac', '1', '-ar', str(sr), '-af', af, tmp], check=True)
+    x = rd(tmp)[0][:, 0]; os.remove(tmp); return x
+def trim(x, thr_db=-45, pad=.04):
+    a = np.abs(x); th = 10 ** (thr_db / 20); idx = np.where(a > th)[0]
+    if len(idx) == 0: return x
+    return x[max(0, idx[0] - int(pad * sr)): idx[-1] + int(pad * sr)]
+def band(x, lo, hi):
+    X = np.fft.rfft(x, axis=0); fr = np.fft.rfftfreq(len(x), 1 / sr); k = ((fr >= lo) & (fr < hi))[:, None]; return np.fft.irfft(X * k, len(x), axis=0)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir'); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5.mp4'))
+    ap.add_argument('--music-gain', type=float, default=0.0, help='dB, réglage fin du niveau de la musique'); a = ap.parse_args()
+    n = int(sr * DUR); mu = rd(os.path.join(HERE, 'audio/music_v5.wav'))[0][:n]; sf = rd(os.path.join(HERE, 'audio/sfx_v5.wav'))[0][:n]
+    vo = np.zeros(n); wins = []
+    if a.vo_dir:
+        files = sorted([f for f in glob.glob(os.path.join(a.vo_dir, '*')) if re.search(r'\.(mp3|wav|m4a|aac|ogg|flac)$', f, re.I)], key=lambda f: [int(s) if s.isdigit() else s.lower() for s in re.split(r'(\d+)', os.path.basename(f))])
+        if len(files) != len(LINES): sys.exit(f'ERREUR : {len(files)} fichiers trouvés, {len(LINES)} attendus (un par phrase, dans l\'ordre).')
+        print(f"{'#':>2} {'fenêtre':>13} {'durée voix':>10} {'démarre à':>10}  verdict"); cursor = 0.0
+        for i, (f, (s, e, txt)) in enumerate(zip(files, LINES), 1):
+            x = trim(decode(f)); d = len(x) / sr; room = e - s - .12; tempo = 1.0
+            if d > room: tempo = min(1.12, d / room); x = trim(decode(f, tempo)); d = len(x) / sr
+            x = x * (10 ** (-20 / 20) / (np.sqrt(np.mean(x ** 2)) + 1e-9)); fd = int(.008 * sr); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
+            t0 = max(s + .06, cursor); late = t0 - (s + .06); i0 = int(t0 * sr); vo[i0:i0 + len(x)] += x[:n - i0]; cursor = t0 + d + .06   # une phrase trop longue repousse la suivante (rattrapage au premier silence)
+            ok = 'OK' if late < .08 and d <= e - t0 + .01 else (f'en retard de {late:.2f}s sur le plan (acceptable < 0,5 s)' if late < .5 else f'TROP EN RETARD ({late:.2f}s) → raccourcis ou redis plus vite')
+            print(f"{i:>2} {s:5.1f}-{e:4.1f}s {d:8.2f}s {t0:9.2f}s  {ok}{'  (accélérée ×%.2f)' % tempo if tempo > 1 else ''}  « {txt} »")
+            wins.append((t0 - .12, t0 + d + .25))
+        tmpv = tempfile.mktemp(suffix='.wav')
+        with wave.open(tmpv, 'w') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(vo, -1, 1) * 32767).astype('<i2').tobytes())
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmpv, '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=80', tmpv + '.c.wav'], check=True)
+        vo = rd(tmpv + '.c.wav')[0][:n, 0]; vo = np.pad(vo, (0, n - len(vo)))
+        if os.environ.get('KEEP_VO'): os.replace(tmpv + '.c.wav', os.environ['KEEP_VO'])
+        else: os.remove(tmpv + '.c.wav')
+        os.remove(tmpv)
+    # ducking de la musique par bandes (médiums fortement, basses/aigus légèrement) pendant la voix
+    t = np.arange(n) / sr; w_ = np.zeros(n); merged = []
+    for s, e in wins:
+        if merged and s - merged[-1][1] < .8: merged[-1][1] = e
+        else: merged.append([s, e])
+    for s, e in merged:
+        r = np.clip((t - s) / .15, 0, 1); f = np.clip((e - t) / .4, 0, 1); x = np.minimum(r, f); w_ = np.maximum(w_, x * x * (3 - 2 * x))
+    g = lambda db: 1 - (1 - 10 ** (-db / 20)) * w_
+    low, mid, high = band(mu, 0, 300), band(mu, 300, 4000), band(mu, 4000, 30000)
+    env = np.clip((DUR - t) / 1.5, 0, 1) * np.clip(t / .01, 0, 1) * 10 ** (a.music_gain / 20)
+    mu2 = (low * g(5)[:, None] + mid * g(20)[:, None] + high * g(10)[:, None]) * env[:, None]
+    sl, sm, sh = band(sf, 0, 300), band(sf, 300, 4000), band(sf, 4000, 30000); sf = sl + sm * g(12)[:, None] + sh * g(6)[:, None]      # les effets s'effacent aussi sous la voix
+    mix = mu2 + sf * 0.7 + np.stack([vo, vo], 1) * 1.0
+    raw = tempfile.mktemp(suffix='.wav')
+    with wave.open(raw, 'w') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(mix * 0.5, -1, 1) * 32767).astype('<i2').tobytes())      # marge avant normalisation
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'video_v5_silent.mp4'), '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-af', 'loudnorm=I=-15:TP=-3:LRA=9,aresample=44100,alimiter=limit=0.7:level=disabled', '-c:a', 'aac', '-b:a', '320k', '-t', str(DUR), '-movflags', '+faststart', a.out], check=True)
+    if os.environ.get('KEEP_RAW'): os.replace(raw, os.environ['KEEP_RAW'])
+    else: os.remove(raw)
+    print('→', a.out)
+main()

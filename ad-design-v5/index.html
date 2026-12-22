@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>AD Design — V5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#060b24;font-family:'Inter',sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.scene{position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:540px 960px}
+.kt{position:absolute;font-weight:900;line-height:.96;white-space:normal}
+.kw{display:inline-block;position:relative;margin:0 .09em;vertical-align:top}
+.kw .ka{display:inline-block}
+.kw .kb{position:absolute;left:0;top:0}
+.kw .ch{display:inline-block}
+.win{position:absolute;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 60px 110px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.14);transform-style:preserve-3d}
+.chrome{height:46px;background:#171a2b;display:flex;align-items:center;padding:0 18px;gap:10px}
+.chrome i{width:13px;height:13px;border-radius:50%;display:block}
+.chrome .url{margin-left:16px;flex:1;height:26px;border-radius:13px;background:#2b3050;color:#b9bfdc;font-size:15px;font-weight:600;display:flex;align-items:center;padding-left:14px;white-space:nowrap;overflow:hidden}
+.view{position:relative;overflow:hidden;background:#fff}
+.gloss{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,transparent 36%);pointer-events:none}
+.pill{position:absolute;white-space:nowrap;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);border-radius:46px}
+.glass{position:absolute;border-radius:30px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22)}
+.acc{background:linear-gradient(90deg,#ff6f7d,#ffb06b);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style></head>
+<body><div id="stage"></div>
+<script src="core.js"></script>
+<script src="shared.js"></script>
+<script src="scenes1.js"></script>
+<script src="scenes2.js"></script>
+<script src="scenes3.js"></script>
+<script>render(0);</script>
+</body></html>
