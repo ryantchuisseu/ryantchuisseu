@@ -15,14 +15,14 @@ LINES = [
  (7.0, 9.0,  "AD Design crée votre site web."), (9.0, 11.0, "Une vitrine pour votre activité."),
  (11.0, 14.0, "Découvrez quelques-uns de nos projets."), (14.0, 16.0, "Des sites adaptés à différents besoins."),
  (16.0, 19.0, "Formation, présentation, commerce en ligne."), (19.0, 22.0, "Leur confiance compte pour nous."),
- (37.0, 40.0, "Votre projet mérite un site professionnel."), (40.0, 42.0, "Écrivez-nous sur WhatsApp."),
- (42.0, 45.0, "AD Design. Parlons de votre projet.")]
+ (37.0, 39.4, "Votre projet mérite un site professionnel."), (39.4, 42.0, "À partir de cent cinquante mille francs CFA."),
+ (42.0, 45.0, "Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.")]
 
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768
     return x.reshape(-1, w.getnchannels()), w.getframerate()
 def decode(path, tempo=1.0):
-    tmp = tempfile.mktemp(suffix='.wav'); af = 'highpass=f=80' + (f',atempo={tempo:.4f}' if abs(tempo - 1) > 1e-3 else '')
+    tmp = tempfile.mktemp(suffix='.wav'); af = 'highpass=f=90,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1:g=2.5' + (f',atempo={tempo:.4f}' if abs(tempo - 1) > 1e-3 else '')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-ac', '1', '-ar', str(sr), '-af', af, tmp], check=True)
     x = rd(tmp)[0][:, 0]; os.remove(tmp); return x
 def trim(x, thr_db=-45, pad=.04):
@@ -34,9 +34,9 @@ def band(x, lo, hi):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir'); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5-final.mp4'))
-    ap.add_argument('--music-gain', type=float, default=0.0, help='dB, réglage fin du niveau de la musique')
+    ap.add_argument('--music-gain', type=float, default=-10.0, help='dB, réglage fin du niveau de la musique')
     ap.add_argument('--music', default=os.path.join(HERE, 'audio/music_A_corporate.wav'), help='piste musicale de 45 s calée sur 120 BPM (A_corporate ou B_elegant)')
-    ap.add_argument('--sfx-gain', type=float, default=0.45, help='niveau des effets sonores (0,45 pour une version plus posée)'); a = ap.parse_args()
+    ap.add_argument('--sfx-gain', type=float, default=0.3, help='niveau des effets sonores (0,45 pour une version plus posée)'); a = ap.parse_args()
     n = int(sr * DUR); mu = rd(a.music)[0][:n]; sf = rd(os.path.join(HERE, 'audio/sfx_v5.wav'))[0][:n]
     vo = np.zeros(n); wins = []
     if a.vo_dir:
@@ -53,14 +53,14 @@ def main():
             f = byn[i]
             x = trim(decode(f)); d = len(x) / sr; room = e - s + .45; tempo = 1.0       # la voix n'est accélérée que si la phrase dépasse sa fenêtre de plus de 0,45 s
             if d > room: tempo = min(1.08, d / room); x = trim(decode(f, tempo)); d = len(x) / sr
-            x = x * (10 ** (-20 / 20) / (np.sqrt(np.mean(x ** 2)) + 1e-9)); fd = int(.008 * sr); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
+            x = x * (10 ** (-17 / 20) / (np.sqrt(np.mean(x ** 2)) + 1e-9)); fd = int(.008 * sr); x[:fd] *= np.linspace(0, 1, fd); x[-fd:] *= np.linspace(1, 0, fd)
             t0 = max(s + .06, cursor); late = t0 - (s + .06); i0 = int(t0 * sr); vo[i0:i0 + len(x)] += x[:n - i0]; cursor = t0 + d + .06   # une phrase trop longue repousse la suivante (rattrapage au premier silence)
             ok = 'OK' if late < .08 and d <= e - t0 + .01 else (f'en retard de {late:.2f}s sur le plan (acceptable < 0,5 s)' if late < .5 else f'TROP EN RETARD ({late:.2f}s) → raccourcis ou redis plus vite')
             print(f"{i:>2} {s:5.1f}-{e:4.1f}s {d:8.2f}s {t0:9.2f}s  {ok}{'  (accélérée ×%.2f)' % tempo if tempo > 1 else ''}  « {txt} »")
             wins.append((t0 - .12, t0 + d + .25))
         tmpv = tempfile.mktemp(suffix='.wav')
         with wave.open(tmpv, 'w') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(vo, -1, 1) * 32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmpv, '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=80', tmpv + '.c.wav'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmpv, '-af', 'acompressor=threshold=-24dB:ratio=3.5:attack=5:release=90', tmpv + '.c.wav'], check=True)
         vo = rd(tmpv + '.c.wav')[0][:n, 0]; vo = np.pad(vo, (0, n - len(vo)))
         if os.environ.get('KEEP_VO'): os.replace(tmpv + '.c.wav', os.environ['KEEP_VO'])
         else: os.remove(tmpv + '.c.wav')
@@ -75,8 +75,8 @@ def main():
     g = lambda db: 1 - (1 - 10 ** (-db / 20)) * w_
     low, mid, high = band(mu, 0, 300), band(mu, 300, 4000), band(mu, 4000, 30000)
     env = np.clip((DUR - t) / 1.5, 0, 1) * np.clip(t / .01, 0, 1) * 10 ** (a.music_gain / 20)
-    mu2 = (low * g(5)[:, None] + mid * g(20)[:, None] + high * g(10)[:, None]) * env[:, None]
-    sl, sm, sh = band(sf, 0, 300), band(sf, 300, 4000), band(sf, 4000, 30000); sf = sl + sm * g(12)[:, None] + sh * g(6)[:, None]      # les effets s'effacent aussi sous la voix
+    mu2 = (low * g(9)[:, None] + mid * g(27)[:, None] + high * g(15)[:, None]) * env[:, None]
+    sl, sm, sh = band(sf, 0, 300), band(sf, 300, 4000), band(sf, 4000, 30000); sf = sl + sm * g(20)[:, None] + sh * g(12)[:, None]      # les effets s'effacent aussi sous la voix
     mix = mu2 + sf * a.sfx_gain + np.stack([vo, vo], 1) * 1.0
     raw = tempfile.mktemp(suffix='.wav')
     with wave.open(raw, 'w') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(mix * 0.5, -1, 1) * 32767).astype('<i2').tobytes())      # marge avant normalisation
