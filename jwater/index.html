@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>J water — Commandez votre eau sur WhatsApp</title>
+<meta name="description" content="J water, le parfait élixir pour l'équilibre de notre santé. Commandez sur WhatsApp ou devenez revendeur.">
+<style>
+:root{--violet:#3b1788;--bleu:#2563d9;--clair:#eaf6ff;--encre:#14213d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--encre);background:#fff}
+nav{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 2px 12px #0001;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:12px;font-size:14px;font-weight:600}
+nav a{color:var(--violet);text-decoration:none}
+section{scroll-margin-top:48px}
+textarea{width:100%;padding:13px;border:1px solid #b9d4ee;border-radius:12px;font:16px system-ui,sans-serif}
+details{max-width:600px;margin:0 auto 10px;border:1px solid #d6e8fa;border-radius:12px;padding:14px 18px;background:#fff}
+summary{font-weight:600;cursor:pointer}
+section,header,footer{padding:48px 20px}
+.w{max-width:960px;margin:auto}
+header{background:radial-gradient(circle at 80% 10%,#bfe4ff,transparent 55%),var(--clair);text-align:center;padding-top:36px}
+header svg{width:96px;height:120px}
+.logo{font-size:52px;font-weight:800;color:var(--bleu);line-height:1.1}
+.logo b{color:var(--violet)}
+.slogan{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:8px auto 24px;max-width:420px}
+.btn{display:inline-block;background:var(--violet);color:#fff;border:0;border-radius:40px;padding:14px 28px;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+h2{color:var(--violet);text-align:center;font-size:28px;margin-bottom:24px}
+.grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.carte{border:1px solid #d6e8fa;border-radius:18px;padding:24px;text-align:center;background:#fff}
+.carte strong{display:block;font-size:24px;color:var(--bleu)}
+.fond{background:var(--clair)}
+form{display:grid;gap:12px;max-width:420px;margin:auto}
+select,input{width:100%;padding:13px;border:1px solid #b9d4ee;border-radius:12px;font:16px system-ui,sans-serif;background:#fff}
+footer{background:var(--violet);color:#fff;text-align:center;font-size:14px}
+.flot{position:fixed;right:16px;bottom:16px;box-shadow:0 8px 24px #0004}
+</style>
+</head>
+<body>
+<nav><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#commander">Commander</a><a href="#revendeur">Revendeurs</a><a href="#faq">Questions</a></nav>
+<header id="accueil"><div class="w">
+  <svg viewBox="0 0 80 100" role="img" aria-label="Goutte d'eau">
+    <path d="M40 2C40 2 6 45 6 65a34 34 0 0 0 68 0C74 45 40 2 40 2Z" fill="#3b1788"/>
+    <path d="M33 26C24 40 14 55 14 66a24 24 0 0 0 48 0c0-12-12-24-19-33-4-5-7-6-10-7Z" fill="#2563d9"/>
+  </svg>
+  <div class="logo"><b>J</b>water</div>
+  <p class="slogan">Le parfait élixir pour l'équilibre de notre santé</p>
+  <a class="btn" href="#commander">Commander</a>
+</div></header>
+
+<section id="services"><div class="w">
+  <h2>J water, simplement</h2>
+  <div class="grille">
+    <div class="carte"><strong>Particuliers</strong>De l'eau pour la maison et la famille.</div>
+    <div class="carte"><strong>Entreprises</strong>De l'eau pour vos équipes, vos réunions et vos événements.</div>
+    <div class="carte"><strong>Commerces</strong>Proposez J water à vos clients.</div>
+  </div>
+</div></section>
+
+<section class="fond"><div class="w">
+  <h2>Comment commander</h2>
+  <div class="grille">
+    <div class="carte"><strong>1</strong>Décrivez votre besoin dans le formulaire.</div>
+    <div class="carte"><strong>2</strong>Envoyez le message prérempli sur WhatsApp.</div>
+    <div class="carte"><strong>3</strong>Convenez avec nous du prix et de la livraison.</div>
+  </div>
+</div></section>
+
+<section id="commander"><div class="w">
+  <h2>Commander sur WhatsApp</h2>
+  <form id="f">
+    <textarea id="besoin" rows="3" placeholder="Votre commande (format et quantité)" required aria-label="Votre commande"></textarea>
+    <input id="quartier" placeholder="Votre ville et quartier" required aria-label="Ville et quartier">
+    <button class="btn">Envoyer ma commande</button>
+  </form>
+</div></section>
+
+<section class="fond" id="revendeur"><div class="w" style="text-align:center">
+  <h2>Devenir revendeur</h2>
+  <p style="margin-bottom:20px">Boutiques, restaurants, entreprises : vendez ou servez J water.</p>
+  <a class="btn" data-wa="Bonjour J water, je souhaite devenir revendeur." href="#">Nous écrire</a>
+</div></section>
+
+<section id="faq"><div class="w">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Comment connaître les prix ?</summary>Écrivez-nous sur WhatsApp en précisant le format et la quantité souhaités.</details>
+  <details><summary>Livrez-vous dans mon quartier ?</summary>Indiquez votre ville et votre quartier dans la commande, nous vous répondons.</details>
+  <details><summary>Puis-je revendre J water ?</summary>Oui, contactez-nous depuis la rubrique Revendeurs.</details>
+</div></section>
+
+<footer>J water · Cameroun</footer>
+<a class="btn flot" data-wa="Bonjour J water" href="#">WhatsApp</a>
+
+<script>
+// Numéro du client au format 2376XXXXXXXX. Vide = WhatsApp demande à qui envoyer.
+const NUMERO = "";
+const lien = m => "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(m);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = lien(a.dataset.wa));
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  location.href = lien(`Bonjour J water, voici ma commande : ${v("besoin")}. Adresse : ${v("quartier")}.`);
+});
+</script>
+</body>
+</html>
