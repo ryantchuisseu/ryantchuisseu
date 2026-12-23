@@ -7,19 +7,19 @@ Entrées : video_v5_silent.mp4, audio/music_v5.wav, audio/sfx_v5.wav   Sortie : 
 """
 import argparse, glob, os, re, subprocess, sys, tempfile, wave
 import numpy as np
-sr = 44100; DUR = 45.0; HERE = os.path.dirname(os.path.abspath(__file__))
+sr = 44100; DUR = 48.0; HERE = os.path.dirname(os.path.abspath(__file__))
 # fenêtres de voix (début, fin) en secondes — timeline du cahier des charges
 LINES = [
  (0.0, 1.5,  "Vos clients vous cherchent en ligne."), (1.5, 3.0,  "Que trouvent-ils sur vous ?"),
  (3.0, 5.0,  "Ils veulent comprendre votre activité."), (5.0, 7.0,  "Vos services, vos offres, vos coordonnées."),
  (7.0, 9.0,  "AD Design crée votre site web."), (9.0, 11.0, "Une vitrine pour votre activité."),
- (11.0, 14.0, "Découvrez quelques-uns de nos projets."), (14.0, 16.0, "Des sites adaptés à différents besoins."),
+ (11.0, 13.3, "Découvrez quelques-uns de nos projets."), (13.3, 16.0, "Des sites adaptés à différents besoins."),
  (16.0, 19.0, "Formation, présentation, commerce en ligne."), (19.0, 22.0, "Leur confiance compte pour nous."),
- (22.1, 24.3, "Essentiel, dès cent cinquante mille francs CFA."), (24.3, 27.0, "Un site pro, adapté à votre activité, compatible mobile."),
- (27.1, 29.0, "Pro : deux cent mille francs CFA."), (29.0, 32.0, "Jusqu'à douze pages, logo, domaine et hébergement un an."),
- (32.1, 33.9, "Sur mesure, sur devis."), (33.9, 37.0, "Boutique en ligne, plateforme de formation, espace membres."),
- (37.0, 39.4, "Votre projet mérite un site professionnel."), (39.4, 42.0, "À partir de cent cinquante mille francs CFA."),
- (42.0, 45.0, "Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.")]
+ (22.1, 24.8, "Essentiel, dès cent cinquante mille francs CFA."), (24.8, 28.0, "Un site pro, adapté à votre activité, compatible mobile."),
+ (28.1, 30.4, "Pro : deux cent mille francs CFA."), (30.4, 34.0, "Jusqu'à douze pages, logo, domaine et hébergement un an."),
+ (34.1, 36.3, "Sur mesure, sur devis."), (36.3, 40.0, "Boutique en ligne, plateforme de formation, espace membres."),
+ (40.0, 42.4, "Votre projet mérite un site professionnel."), (42.4, 45.0, "À partir de cent cinquante mille francs CFA."),
+ (45.0, 48.0, "Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.")]
 
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768

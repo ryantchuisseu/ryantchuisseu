@@ -1,6 +1,6 @@
 """Génère sfx_v5.wav : effets sonores sobres, synchronisés sur la timeline (120 BPM, temps 1 à t=0)."""
 import numpy as np, wave
-sr = 44100; DUR = 45.0; rng = np.random.default_rng(42)
+sr = 44100; DUR = 48.0; rng = np.random.default_rng(42)
 n = int(sr * DUR); L = np.zeros(n); R = np.zeros(n)
 def lp(x, k):
     c = np.cumsum(np.insert(x, 0, 0)); y = (c[k:] - c[:-k]) / k; return np.concatenate([np.zeros(k - 1), y])
@@ -23,8 +23,10 @@ def riser(l):
     x = noise(l); y = (x - lp(x, 5)) ; t = np.linspace(0, 1, len(y)); return y / np.max(np.abs(y)) * t ** 2.4
 def glitch(l=.16):
     x = noise(l); y = np.round(x * 2) / 2; t = np.linspace(0, 1, len(y)); return y * np.exp(-t * 6) * (np.sin(t * 90) > 0)
+def T(t):                                   # timeline 48 s : formules étirées de 20 % (22→37 devient 22→40), fin décalée de 3 s
+    return t if t < 22 else (22 + (t - 22) * 1.2 if t < 37 else t + 3)
 def add(sig, t0, g, pan=0.0):
-    i = int(t0 * sr); j = min(n, i + len(sig))
+    t0 = T(t0); i = int(t0 * sr); j = min(n, i + len(sig))
     if i < 0 or i >= n: return
     L[i:j] += sig[:j - i] * g * (1 - max(0, pan)); R[i:j] += sig[:j - i] * g * (1 + min(0, pan))
 # ---- séquence 1 : hook ----

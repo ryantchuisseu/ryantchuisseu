@@ -36,7 +36,7 @@ def write(name, y):
     print(name, len(y) / sr, 's')
 def lowpass(y, fc):
     X = np.fft.rfft(y, axis=0); fr = np.fft.rfftfreq(len(y), 1 / sr); g = 1 / (1 + (fr / fc) ** 6); return np.fft.irfft(X * g[:, None], len(y), axis=0)
-N = 45 * sr
+N = 48 * sr
 # ---------- A : corporate, 136 → 120 BPM, filtre qui se ferme puis s'ouvre à 22 s ----------
 src = fetch('A'); orig = decode(src); phi = grid_phase(orig, SRCS['A'][1]); f = 120 / SRCS['A'][1]
 st = decode(src, f); s0 = phi / f + 8.0                                  # un temps à t=0, après 16 temps d'introduction

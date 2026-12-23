@@ -2,7 +2,7 @@
 /* =====================  SÉQUENCES 6 (3 formules) et 7 (CTA)  ===================== */
 
 /* ---------- FORMULE 1 — ESSENTIEL (22–27 s) · fond clair ---------- */
-defScene('essentiel', 22, 27, { pal: 'light', trans: 'diag', tr: .5, build(cam) {
+defScene('essentiel', 22, 28, { pal: 'light', trans: 'diag', tr: .5, ts: 5 / 6, build(cam) {
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:${NAVY};color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 1 / 3</span>`); cam.appendChild(chip);
   const sweep = el('div', 'abs', 'left:-500px;top:520px;width:900px;height:900px;border-radius:50%;background:linear-gradient(135deg,#ff6f7d,#ffb06b);opacity:.55'); cam.appendChild(sweep);
   const name = new KineticText(cam, { top: 300, size: 150, color: NAVY, words: [{ t: 'ESSENTIEL', at: 0.0, mode: 'vmask', dur: .7 }] });
@@ -40,7 +40,7 @@ defScene('essentiel', 22, 27, { pal: 'light', trans: 'diag', tr: .5, build(cam) 
 } });
 
 /* ---------- FORMULE 2 — PRO (27–32 s) · grille bento ---------- */
-defScene('pro', 27, 32, { pal: 'violet', trans: 'cut', build(cam) {
+defScene('pro', 28, 34, { pal: 'violet', trans: 'cut', ts: 5 / 6, build(cam) {
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 2 / 3</span>`); cam.appendChild(chip);
   const name = new KineticText(cam, { top: 280, size: 290, words: [{ t: 'PRO', at: 0, mode: 'slice', dur: .5 }] });
   const price = new KineticText(cam, { top: 585, size: 100, color: CORAL, words: [{ t: '200', at: .4, dur: .25 }, { t: '000', at: .47, dur: .25 }, { t: 'FCFA', at: .55, dur: .25 }] });
@@ -82,7 +82,7 @@ defScene('pro', 27, 32, { pal: 'violet', trans: 'cut', build(cam) {
 } });
 
 /* ---------- FORMULE 3 — SUR MESURE (32–37 s) · modules autour d'un noyau ---------- */
-defScene('surmesure', 32, 37, { pal: 'night', trans: 'circle', tr: .55, build(cam) {
+defScene('surmesure', 34, 40, { pal: 'night', trans: 'circle', tr: .55, ts: 5 / 6, build(cam) {
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 3 / 3</span>`); cam.appendChild(chip);
   const name = new KineticText(cam, { top: 295, size: 148, words: [{ t: 'SUR MESURE', at: 0, mode: 'expand', dur: .55 }] });
   const pill = el('div', 'abs', `left:0;width:1080px;top:475px;text-align:center`, `<span style="display:inline-block;padding:12px 46px;border-radius:50px;background:linear-gradient(90deg,${CORAL},${ORANGE});color:${NAVY};font-weight:900;font-size:62px;letter-spacing:-.02em">SUR DEVIS</span>`); cam.appendChild(pill);
@@ -113,7 +113,7 @@ defScene('surmesure', 32, 37, { pal: 'night', trans: 'circle', tr: .55, build(ca
 } });
 
 /* ---------- SÉQUENCE 07 — CTA FINAL (37–45 s) ---------- */
-defScene('cta', 37, 45, { pal: 'cta', trans: 'flash', build(cam) {
+defScene('cta', 40, 48, { pal: 'cta', trans: 'flash', build(cam) {
   const burst = el('div', 'abs', 'left:140px;top:560px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,160,150,.55) 40%,rgba(150,100,255,0) 70%)'); cam.appendChild(burst);
   const dotsC = []; for (let i = 0; i < 14; i++) { const d = el('div', 'abs', `left:530px;top:950px;width:${14 + rnd(i) * 22}px;height:${14 + rnd(i) * 22}px;border-radius:${i % 2 ? '50%' : '6px'};background:${[CORAL, ORANGE, '#9b7bff', '#fff'][i % 4]}`); cam.appendChild(d); dotsC.push({ d, a: rnd(i * 2.3) * 6.283, r: 700 + rnd(i * 4.1) * 500 }); }
   const logo = logoTile(430, 'left:325px;top:230px'); cam.appendChild(logo);

@@ -1,5 +1,5 @@
 const { chromium } = require('playwright'); const fs=require('fs');
-const out=process.argv[2]||'frames', wa=process.argv[3]||'', FPS=30, N=45*FPS, WORKERS=4;
+const out=process.argv[2]||'frames', wa=process.argv[3]||'', FPS=30, N=48*FPS, WORKERS=4;
 (async()=>{
   const A=+process.env.FROM||0, B=+process.env.TO||N; if(!process.env.FROM) fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true});
   const b=await chromium.launch(); const t0=Date.now();

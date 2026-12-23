@@ -3,7 +3,7 @@
    AD DESIGN — V5 · moteur d'animation déterministe
    Tout l'état visuel est une fonction pure du temps : render(t).
    ===================================================================== */
-const W = 1080, H = 1920, FPS = 30, DURATION = 45;
+const W = 1080, H = 1920, FPS = 30, DURATION = 48;
 const BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4;           // 0,5 s / 2 s : le temps 1 tombe à t = 0
 const Q = new URLSearchParams(location.search);
 const CFG = { wa: Q.get('wa') || '' };                         // numéro WhatsApp réel (jamais inventé)
@@ -173,7 +173,7 @@ function defScene(id, t0, t1, o) {
   const root = el('div', 'scene'), bg = new BackgroundAnimator(root, PAL[o.pal || 'night']), cam = el('div', 'cam');
   root.appendChild(cam); stage.appendChild(root);
   const api = o.build(cam, root) || {};
-  scenes.push({ id, t0, t1, root, bg, cam, trans: o.trans || 'cut', tr: o.tr || .45, update: api.update, tx: o.tx, ty: o.ty });
+  scenes.push({ id, t0, t1, root, bg, cam, trans: o.trans || 'cut', tr: o.tr || .45, update: (o.ts && api.update) ? (t, u) => api.update(t, u * o.ts) : api.update, tx: o.tx, ty: o.ty });
 }
 const flash = el('div', '', 'position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff,#ffb7a8 45%,#9b7bff);opacity:0;pointer-events:none;z-index:999');
 function applyTrans(s, t) {

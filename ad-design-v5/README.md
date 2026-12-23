@@ -1,4 +1,4 @@
-# AD Design — Publicité vidéo V5 (45 s, 1080×1920, Meta Ads)
+# AD Design — Publicité vidéo V5 (48 s, 1080×1920, Meta Ads)
 
 Concept : **« Quand on cherche votre entreprise, que trouve-t-on ? »**
 Problème → constat → solution AD Design → réalisations réelles → confiance → 3 formules → appel à l'action WhatsApp.
@@ -6,7 +6,7 @@ Problème → constat → solution AD Design → réalisations réelles → conf
 ## Contenu du dossier
 | Fichier | Rôle |
 |---|---|
-| `ad-design-v5b-A_corporate.mp4`, `ad-design-v5b-B_elegant.mp4` | **Versions actuelles** (2 musiques au choix) : image + musique + effets sonores + numéro WhatsApp, **sans voix off** |
+| `ad-design-v5-final.mp4` | **Vidéo finale actuelle (48 s)** : image + voix off (19 phrases) + musique A + effets sonores + numéro WhatsApp |
 | `video_v5_silent.mp4` | Image seule (sert au mixage de la voix) |
 | `planche_contact_v5.jpg` | 40 images clés de toutes les séquences |
 | `fiche_enregistrement_voix.md` | Comment enregistrer la voix (13 phrases, fenêtres, rythme) |
@@ -33,18 +33,18 @@ Problème → constat → solution AD Design → réalisations réelles → conf
 | 15–17 s | Timaini Courses — projet de démonstration | balayage vertical |
 | 17–19 s | Portfolio Ryan — projet personnel | rotation rapide |
 | 19–22 s | Confiance (4 réalisations, **sans faux avis**) | masque circulaire |
-| 22–27 s | Formule ESSENTIEL (fond clair) — **drop musical à 22 s** | masque diagonal |
-| 27–32 s | Formule PRO (grille bento) | explosion de formes |
-| 32–37 s | Formule SUR MESURE (modules autour d'un noyau) | masque circulaire (morphing) |
-| 37–45 s | CTA : logo, slogan, prix, bouton WhatsApp | flash de lumière |
+| 22–28 s | Formule ESSENTIEL (fond clair) — **drop musical à 22 s** | masque diagonal |
+| 28–34 s | Formule PRO (grille bento) | explosion de formes |
+| 34–40 s | Formule SUR MESURE (modules autour d'un noyau) | masque circulaire (morphing) |
+| 40–48 s | CTA : logo, slogan, prix, bouton WhatsApp | flash de lumière |
 
 ## Commandes
 ```bash
-node render5.js frames                         # rend les 1350 images (~75 s)
+node render5.js frames                         # rend les 1440 images (~80 s)
 ffmpeg -framerate 30 -i frames/f_%04d.jpg -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -an video_v5_silent.mp4
 python3 audio/build_music.py                   # reconstruit la musique (télécharge la piste Pixabay)
 python3 audio/build_sfx.py                     # reconstruit les effets sonores
-python3 mix_voice.py                           # sans voix  → ad-design-v5-final.mp4
+python3 mix_voice.py                           # sans voix  → ad-design-v5-final.mp4 (voix absente)
 python3 mix_voice.py --vo-dir voix/            # avec voix  (13 fichiers 01…13)
 node render5.js frames "+237XXXXXXXXX"         # re-rend avec le numéro WhatsApp réel (affiche « WHATSAPP : numéro »)
 ```
@@ -67,3 +67,6 @@ Plusieurs textes passaient trop vite (phrase d'accroche, étiquettes « vos serv
 python3 mix_voice.py --vo-dir voix/                                        # musique A par défaut
 python3 mix_voice.py --vo-dir voix/ --music audio/music_B_elegant.wav --out ad-design-v5-final.mp4
 ```
+
+## Révision 48 s
+Les 3 formules passent de 5 s à 6 s chacune (animations ralenties de 20 %, plus lisibles) et la fin dure 8 s, pour que la voix du fondateur tienne dans chaque plan. Musique et effets recalés (`audio/build_music_variants.py`, `audio/build_sfx.py`).
