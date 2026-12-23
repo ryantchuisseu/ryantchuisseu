@@ -54,3 +54,22 @@ function spotlight(pg, x, y, w, h) {
 }
 const SITE_W = 900, K = SITE_W / 940;                  // les captures font 940 px de large → fenêtre de 900 px
 const sx = v => v * K;                                  // conversion des coordonnées (base 940) vers la fenêtre
+
+/* ---------- version B : vidéo d'ambiance (images pré-extraites par get_stock.py) derrière le contenu d'une scène ---------- */
+window.__pend = [];
+class StockLayer {
+  constructor(root, o) {                           // o : name, t0, len, ss, op, shade [haut, milieu, bas], y (décalage), s (échelle), fade (hauteur du fondu du haut)
+    this.o = Object.assign({ ss: 0, op: .6, shade: [.7, .5, .8], y: 0, s: 1, fade: 0, zoom: .06 }, o);
+    this.box = null; if (!CFG.stock || !window.STK || !STK[o.name]) return;
+    const q = this.o; this.n = STK[o.name].n;
+    this.box = el('div', 'abs', 'inset:0;overflow:hidden');
+    this.img = el('img', 'abs', `left:${(1080 - 1080 * q.s) / 2}px;top:${q.y}px;width:${1080 * q.s}px;height:${1920 * q.s}px;object-fit:cover;opacity:${q.op};transform-origin:50% 50%` + (q.fade ? `;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 ${q.fade}px);mask-image:linear-gradient(180deg,transparent 0,#000 ${q.fade}px)` : ''));
+    const [a, b, c] = q.shade; this.shade = el('div', 'abs', `inset:0;background:linear-gradient(180deg,rgba(7,10,38,${a}) 0%,rgba(7,10,38,${b}) 55%,rgba(7,10,38,${c}) 100%)`);
+    this.box.append(this.img, this.shade); root.insertBefore(this.box, root.querySelector('.cam')); this.cur = -1;
+  }
+  update(t) {
+    if (!this.box) return; const q = this.o, u = Math.max(0, t - q.t0); let i = Math.floor((q.ss + u) * 30); i = ((i % this.n) + this.n) % this.n;
+    this.img.style.transform = `scale(${1 + q.zoom * clamp(u / q.len)})`;
+    if (i !== this.cur) { this.cur = i; this.img.src = `stock/${q.name}/f_${String(i + 1).padStart(4, '0')}.jpg`; window.__pend.push(this.img.decode().catch(() => {})); }
+  }
+}

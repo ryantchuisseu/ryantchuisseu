@@ -4,3 +4,6 @@ audio/_tmp.wav
 voix*/
 frames/
 *.pyc
+stock/
+video_stock_silent.mp4
+video_motion_silent.mp4

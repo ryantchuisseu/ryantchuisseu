@@ -2,7 +2,7 @@
 /* =====================  SÉQUENCES 6 (3 formules) et 7 (CTA)  ===================== */
 
 /* ---------- FORMULE 1 — ESSENTIEL (22–27 s) · fond clair ---------- */
-defScene('essentiel', 22, 28, { pal: 'light', trans: 'diag', tr: .5, ts: 5 / 6, build(cam) {
+defScene('essentiel', T0('essentiel'), T1('essentiel'), { pal: 'light', trans: 'diag', tr: .5, warp: WRP([[0, 0], [.2, .05], [1.0, .7], [lr('essentiel', 9) - .1, 1.0], [lr('essentiel', 9) + .9, 1.375], [lr('essentiel', 9) + 2.5, 1.75], [lr('essentiel', 9) + 2.9, 2.125], [lr('essentiel', 9) + 3.1, 2.7], [sl('essentiel') - .62, 4.3], [sl('essentiel') - .5, 4.5], [sl('essentiel'), 5.0]]), build(cam) {
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:${NAVY};color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 1 / 3</span>`); cam.appendChild(chip);
   const sweep = el('div', 'abs', 'left:-500px;top:520px;width:900px;height:900px;border-radius:50%;background:linear-gradient(135deg,#ff6f7d,#ffb06b);opacity:.55'); cam.appendChild(sweep);
   const name = new KineticText(cam, { top: 300, size: 150, color: NAVY, words: [{ t: 'ESSENTIEL', at: 0.0, mode: 'vmask', dur: .7 }] });
@@ -40,7 +40,7 @@ defScene('essentiel', 22, 28, { pal: 'light', trans: 'diag', tr: .5, ts: 5 / 6, 
 } });
 
 /* ---------- FORMULE 2 — PRO (27–32 s) · grille bento ---------- */
-defScene('pro', 28, 34, { pal: 'violet', trans: 'cut', ts: 5 / 6, build(cam) {
+defScene('pro', T0('pro'), T1('pro'), { pal: 'violet', trans: 'cut', warp: WRP([[0, 0], [.3, .45], [1.6, 1.0], [lr('pro', 11), 1.5], [lr('pro', 11) + 1.43, 1.875], [lr('pro', 11) + 1.9, 2.25], [lr('pro', 11) + 2.77, 2.625], [lr('pro', 11) + 3.17, 3.0], [lr('pro', 11) + 3.52, 3.375], [sl('pro') - .55, 4.4], [sl('pro'), 5.0]]), build(cam) {
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 2 / 3</span>`); cam.appendChild(chip);
   const name = new KineticText(cam, { top: 280, size: 290, words: [{ t: 'PRO', at: 0, mode: 'slice', dur: .5 }] });
   const price = new KineticText(cam, { top: 585, size: 100, color: CORAL, words: [{ t: '200', at: .4, dur: .25 }, { t: '000', at: .47, dur: .25 }, { t: 'FCFA', at: .55, dur: .25 }] });
@@ -82,7 +82,8 @@ defScene('pro', 28, 34, { pal: 'violet', trans: 'cut', ts: 5 / 6, build(cam) {
 } });
 
 /* ---------- FORMULE 3 — SUR MESURE (32–37 s) · modules autour d'un noyau ---------- */
-defScene('surmesure', 34, 40, { pal: 'night', trans: 'circle', tr: .55, ts: 5 / 6, build(cam) {
+defScene('surmesure', T0('surmesure'), T1('surmesure'), { pal: 'night', trans: 'circle', tr: .55, warp: WRP([[0, 0], [.25, .1], [1.1, .5], [1.5, .9], [1.9, 1.3], [lr('surmesure', 13) + .3, 1.4], [lr('surmesure', 13) + .8, 1.775], [lr('surmesure', 13) + 2.2, 2.15], [lr('surmesure', 13) + 2.8, 2.525], [lr('surmesure', 13) + 3.0, 2.9], [sl('surmesure') - .4, 4.0], [sl('surmesure') - .15, 4.6], [sl('surmesure'), 5.0]]), build(cam, root) {
+  const stk = new StockLayer(root, { name: 'surmesure', t0: T0('surmesure'), len: sl('surmesure'), op: .5, shade: [.82, .7, .78] });
   const chip = el('div', 'abs', `left:0;width:1080px;top:236px;text-align:center`, `<span style="display:inline-block;padding:10px 28px;border-radius:30px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:28px;letter-spacing:.18em">FORMULE 3 / 3</span>`); cam.appendChild(chip);
   const name = new KineticText(cam, { top: 295, size: 148, words: [{ t: 'SUR MESURE', at: 0, mode: 'expand', dur: .55 }] });
   const pill = el('div', 'abs', `left:0;width:1080px;top:475px;text-align:center`, `<span style="display:inline-block;padding:12px 46px;border-radius:50px;background:linear-gradient(90deg,${CORAL},${ORANGE});color:${NAVY};font-weight:900;font-size:62px;letter-spacing:-.02em">SUR DEVIS</span>`); cam.appendChild(pill);
@@ -97,6 +98,7 @@ defScene('surmesure', 34, 40, { pal: 'night', trans: 'circle', tr: .55, ts: 5 / 
   const core = el('div', 'abs', 'left:455px;top:895px;width:170px;height:170px;border-radius:42px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.5),0 0 80px rgba(255,111,125,.6);background:#f2f1ff', '<img src="assets/logo.png" style="width:170px;height:170px;display:block">'); grp.appendChild(core);
   const mods = MOD.map((m, i) => { const mwid = i === 3 ? 470 : 380, fsz = i === 3 ? 28 : 31; const d = el('div', 'abs', `left:${m[0] - mwid / 2}px;top:${m[1] - 75}px;width:${mwid}px;height:150px;border-radius:30px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.5);display:flex;align-items:center;gap:18px;padding:0 24px`, `<div style="flex:none">${m[3](CORAL)}</div><div style="font-size:${fsz}px;font-weight:900;color:${NAVY};line-height:1.08;letter-spacing:-.02em">${m[2]}</div>`); grp.appendChild(d); return d; });
   return { update(t, u) {
+    stk.update(t);
     name.update(u); const ng = 1 - P(u, 4.3, .4, E.io3);
     tf(chip, { y: (1 - P(u, 0, .3, E.out5)) * -80, op: P(u, 0, .2, E.out2) * ng });
     const pp = P(u, .5, .4, E.snap); tf(pill, { s: pp, op: clamp((u - .5) / .08) * ng });
@@ -113,7 +115,8 @@ defScene('surmesure', 34, 40, { pal: 'night', trans: 'circle', tr: .55, ts: 5 / 
 } });
 
 /* ---------- SÉQUENCE 07 — CTA FINAL (37–45 s) ---------- */
-defScene('cta', 40, 48, { pal: 'cta', trans: 'flash', build(cam) {
+defScene('cta', T0('cta'), TL.end, { pal: 'cta', trans: 'flash', build(cam, root) {
+  const stk = new StockLayer(root, { name: 'cta', t0: T0('cta'), len: TL.end - T0('cta'), op: .5, shade: [.7, .62, .82] });
   const burst = el('div', 'abs', 'left:140px;top:560px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,160,150,.55) 40%,rgba(150,100,255,0) 70%)'); cam.appendChild(burst);
   const dotsC = []; for (let i = 0; i < 14; i++) { const d = el('div', 'abs', `left:530px;top:950px;width:${14 + rnd(i) * 22}px;height:${14 + rnd(i) * 22}px;border-radius:${i % 2 ? '50%' : '6px'};background:${[CORAL, ORANGE, '#9b7bff', '#fff'][i % 4]}`); cam.appendChild(d); dotsC.push({ d, a: rnd(i * 2.3) * 6.283, r: 700 + rnd(i * 4.1) * 500 }); }
   const logo = logoTile(430, 'left:325px;top:230px'); cam.appendChild(logo);
@@ -121,7 +124,7 @@ defScene('cta', 40, 48, { pal: 'cta', trans: 'flash', build(cam) {
   const slog = new KineticText(cam, { top: 772, size: 104, lh: .95, words: [
     { t: 'VOTRE', at: 1.0, mode: 'slideL', dur: .3 }, { t: 'PROJET', at: 1.1, mode: 'mask', dur: .3, br: 1 }, { t: 'COMMENCE', at: 1.25, mode: 'split', dur: .45 }, { t: 'ICI.', at: 1.5, mode: 'punch', dur: .3, color: CORAL }] });
   const crea = new KineticText(cam, { top: 1000, size: 42, weight: 700, track: -.01, upper: false, color: '#dfe5ff', words: [{ t: 'Création et gestion de sites web.', at: 1.6, mode: 'mask', dur: .35 }] });
-  const off = new KineticText(cam, { top: 1075, size: 40, weight: 800, track: .04, color: '#fff', words: [{ t: 'À PARTIR DE', at: 2.0, mode: 'track', dur: .35, br: 1 }, { t: '150 000 FCFA', at: 2.3, mode: 'punch', dur: .32, color: CORAL, size: 88 }] });
+  const off = new KineticText(cam, { top: 1075, size: 40, weight: 800, track: .04, color: '#fff', words: [{ t: 'À PARTIR DE', at: .6, mode: 'track', dur: .35, br: 1 }, { t: '150 000 FCFA', at: .95, mode: 'punch', dur: .32, color: CORAL, size: 88 }] });
   const btn = el('div', 'abs', 'left:120px;top:1260px;width:840px;height:140px;border-radius:70px;background:linear-gradient(90deg,#1fc45e,#13a34c);box-shadow:0 30px 70px rgba(31,196,94,.5);display:flex;align-items:center;justify-content:center;gap:24px;overflow:hidden;color:#fff;font-weight:900;font-size:46px;letter-spacing:-.01em');
   const bic = el('div', '', 'flex:none;width:64px;height:64px;position:relative', '');
   const bsv = document.createElementNS(svgNS, 'svg'); bsv.setAttribute('viewBox', '0 0 24 24'); bsv.style.cssText = 'width:64px;height:64px';
@@ -131,6 +134,7 @@ defScene('cta', 40, 48, { pal: 'cta', trans: 'flash', build(cam) {
   const waTxt = CFG.wa ? `WHATSAPP : ${CFG.wa}` : 'ÉCRIVEZ-NOUS SUR WHATSAPP';
   const wa = el('div', 'abs', `left:0;width:1080px;top:1425px;text-align:center;font-weight:900;font-size:${CFG.wa ? 46 : 40}px;letter-spacing:-.01em;color:#fff`, waTxt); cam.appendChild(wa);
   return { update(t, u) {
+    stk.update(t);
     const bp = P(u, 0, .5, E.out5); tf(burst, { s: lerp(.1, 2.6, bp), op: (1 - bp) * .95 });
     dotsC.forEach((o, i) => { const p = P(u, 0, .42, E.in2); const q = 1 - p; tf(o.d, { x: Math.cos(o.a) * o.r * q, y: Math.sin(o.a) * o.r * q, r: q * 220, s: lerp(1, .3, p), op: u < .45 ? 1 : 0 }); });
     const lp = P(u, .5, .5, E.out5); logo.style.clipPath = `inset(0 ${(1 - lp) * 50}% 0 ${(1 - lp) * 50}%)`; tf(logo, { s: lerp(.85, 1, lp), y: Math.sin(u * 1.6) * 6, op: u > .5 ? 1 : 0 });

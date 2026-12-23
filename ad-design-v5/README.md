@@ -70,3 +70,20 @@ python3 mix_voice.py --vo-dir voix/ --music audio/music_B_elegant.wav --out ad-d
 
 ## Révision 48 s
 Les 3 formules passent de 5 s à 6 s chacune (animations ralenties de 20 %, plus lisibles) et la fin dure 8 s, pour que la voix du fondateur tienne dans chaque plan. Musique et effets recalés (`audio/build_music_variants.py`, `audio/build_sfx.py`).
+
+## Révision ElevenLabs — 2 versions (≈ 50 s, voix synthétique, ouverture « Votre projet mérite un site professionnel. »)
+| Fichier | Contenu |
+|---|---|
+| `ad-design-v5-A-motion-design.mp4` | Version A : motion design pur (captures réelles des 4 sites) |
+| `ad-design-v5-B-avec-videos.mp4` | Version B : idem + 5 vidéos d'ambiance verticales de personnes noires / africaines (Pexels, licence libre usage commercial) derrière 5 scènes |
+
+Chaîne de fabrication (tout est recalé automatiquement sur la voix) :
+```bash
+python3 audio/build_timeline.py PRISE_ELEVENLABS.mp3   # découpe 15 phrases (coupe les numéros lus), calcule timeline.json/js
+python3 audio/build_sfx.py && python3 audio/build_music_variants.py
+node render5.js frames "+237 6 42 06 63 59" && ffmpeg … video_motion_silent.mp4       # version A
+python3 get_stock.py && STOCK=1 node render5.js frames_b "+237 6 42 06 63 59" && ffmpeg … video_stock_silent.mp4   # version B
+python3 mix_voice.py --video video_motion_silent.mp4 --out ad-design-v5-A-motion-design.mp4
+python3 mix_voice.py --video video_stock_silent.mp4  --out ad-design-v5-B-avec-videos.mp4
+```
+Clips Pexels utilisés (non versionnés, téléchargés par `get_stock.py`) : 13801276 (hook), 8992783 (problème), 8688096 (solution), 13736516 (sur mesure), 6612205 (CTA).

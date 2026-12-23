@@ -23,10 +23,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#060b24;font-fam
 .acc{background:linear-gradient(90deg,#ff6f7d,#ffb06b);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style></head>
 <body><div id="stage"></div>
+<script src="timeline.js"></script>
+<script src="stock_manifest.js"></script>
 <script src="core.js"></script>
 <script src="shared.js"></script>
 <script src="scenes1.js"></script>
 <script src="scenes2.js"></script>
 <script src="scenes3.js"></script>
-<script>render(0);</script>
+<script>scenes.sort((a, b) => a.t0 - b.t0); render(0);</script>
 </body></html>

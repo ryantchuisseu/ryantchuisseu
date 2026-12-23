@@ -36,19 +36,20 @@ def write(name, y):
     print(name, len(y) / sr, 's')
 def lowpass(y, fc):
     X = np.fft.rfft(y, axis=0); fr = np.fft.rfftfreq(len(y), 1 / sr); g = 1 / (1 + (fr / fc) ** 6); return np.fft.irfft(X * g[:, None], len(y), axis=0)
-N = 48 * sr
+import json
+TL = json.load(open(os.path.join(HERE, '..', 'timeline.json'))); LIFT = TL['t']['essentiel']; N = int(TL['end'] + 1) * sr
 # ---------- A : corporate, 136 → 120 BPM, filtre qui se ferme puis s'ouvre à 22 s ----------
 src = fetch('A'); orig = decode(src); phi = grid_phase(orig, SRCS['A'][1]); f = 120 / SRCS['A'][1]
 st = decode(src, f); s0 = phi / f + 8.0                                  # un temps à t=0, après 16 temps d'introduction
 y = st[int(s0 * sr): int(s0 * sr) + N].copy(); t = np.arange(len(y)) / sr; lp = lowpass(y, 650)
-w = np.clip((t - 19.6) / 2.1, 0, 1) ** 1.5; w[t >= 22.0] = 0                # le filtre se ferme de 19,6 à 21,7 s…
-dip = np.where((t >= 21.7) & (t < 22.0), .35, 1.0)                           # …court silence relatif…
-y = (lp * w[:, None] + y * (1 - w[:, None])) * dip[:, None]                  # …puis ouverture franche à 22 s
+w = np.clip((t - (LIFT - 2.4)) / 2.1, 0, 1) ** 1.5; w[t >= LIFT] = 0       # le filtre se ferme sur les 2,4 s qui précèdent la montée…
+dip = np.where((t >= LIFT - .3) & (t < LIFT), .35, 1.0)                      # …court silence relatif…
+y = (lp * w[:, None] + y * (1 - w[:, None])) * dip[:, None]                  # …puis ouverture franche à l'arrivée des formules
 y[:int(.01 * sr)] *= np.linspace(0, 1, int(.01 * sr))[:, None]; write('music_A_corporate.wav', y)
 # ---------- B : élégant, 120 BPM natif, montée naturelle de 40 s → 22 s ----------
 src = fetch('B'); x = decode(src); phi = grid_phase(x, 120.0); m = x.mean(1); h = int(.02 * sr)
 r = np.array([20 * np.log10(np.sqrt(np.mean(m[i * h:(i + 1) * h] ** 2)) + 1e-9) for i in range(len(m) // h)])
 lo, hi = int(38.5 / .02), int(41.5 / .02); jump = np.array([r[i:i + 10].mean() - r[i - 10:i].mean() for i in range(lo, hi)]); D = (lo + int(np.argmax(jump))) * .02
 D = phi + round((D - phi) / 2.0) * 2.0                                       # calé sur la grille des mesures (2 s)
-print('montée détectée et calée à', round(D, 3), 's'); s0 = D - 22.0
+print('montée détectée et calée à', round(D, 3), 's'); s0 = D - LIFT
 y = x[int(s0 * sr): int(s0 * sr) + N].copy(); y[:int(.01 * sr)] *= np.linspace(0, 1, int(.01 * sr))[:, None]; write('music_B_elegant.wav', y)

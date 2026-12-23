@@ -2,24 +2,17 @@
 """
 AD Design V5 — mixage audio final.
   Sans voix :  python3 mix_voice.py [--music audio/music_B_elegant.wav]
-  Avec voix :  python3 mix_voice.py --vo-dir MES_VOIX        (13 fichiers : 01…13, mp3/wav/m4a, dans l'ordre du script)
+  Avec voix :  python3 mix_voice.py --vo-dir MES_VOIX        (15 fichiers : 01…15, dans l'ordre du script ; voix_el/ par défaut)
 Entrées : video_v5_silent.mp4, audio/music_v5.wav, audio/sfx_v5.wav   Sortie : ad-design-v5-final.mp4
 """
 import argparse, glob, os, re, subprocess, sys, tempfile, wave
 import numpy as np
-sr = 44100; DUR = 48.0; HERE = os.path.dirname(os.path.abspath(__file__))
-# fenêtres de voix (début, fin) en secondes — timeline du cahier des charges
-LINES = [
- (0.0, 1.5,  "Vos clients vous cherchent en ligne."), (1.5, 3.0,  "Que trouvent-ils sur vous ?"),
- (3.0, 5.0,  "Ils veulent comprendre votre activité."), (5.0, 7.0,  "Vos services, vos offres, vos coordonnées."),
- (7.0, 9.0,  "AD Design crée votre site web."), (9.0, 11.0, "Une vitrine pour votre activité."),
- (11.0, 13.3, "Découvrez quelques-uns de nos projets."), (13.3, 16.0, "Des sites adaptés à différents besoins."),
- (16.0, 19.0, "Formation, présentation, commerce en ligne."), (19.0, 22.0, "Leur confiance compte pour nous."),
- (22.1, 24.8, "Essentiel, dès cent cinquante mille francs CFA."), (24.8, 28.0, "Un site pro, adapté à votre activité, compatible mobile."),
- (28.1, 30.4, "Pro : deux cent mille francs CFA."), (30.4, 34.0, "Jusqu'à douze pages, logo, domaine et hébergement un an."),
- (34.1, 36.3, "Sur mesure, sur devis."), (36.3, 40.0, "Boutique en ligne, plateforme de formation, espace membres."),
- (40.0, 42.4, "Votre projet mérite un site professionnel."), (42.4, 45.0, "À partir de cent cinquante mille francs CFA."),
- (45.0, 48.0, "Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.")]
+import json, math
+sr = 44100; HERE = os.path.dirname(os.path.abspath(__file__))
+# fenêtres de voix (début, fin, texte) : calées sur la chronologie issue de la voix (timeline.json, créé par audio/build_timeline.py)
+_tl = json.load(open(os.path.join(HERE, 'timeline.json')))
+DUR = math.ceil(_tl['end'] * 30) / 30
+LINES = [(s_ - .06, e_, tx) for s_, e_, tx in zip(_tl['S'], _tl['E'], _tl['texts'])]
 
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32768
@@ -36,7 +29,7 @@ def band(x, lo, hi):
     X = np.fft.rfft(x, axis=0); fr = np.fft.rfftfreq(len(x), 1 / sr); k = ((fr >= lo) & (fr < hi))[:, None]; return np.fft.irfft(X * k, len(x), axis=0)
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir'); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5-final.mp4'))
+    ap = argparse.ArgumentParser(); ap.add_argument('--vo-dir', default=os.path.join(HERE, 'voix_el')); ap.add_argument('--video', default=os.path.join(HERE, 'video_motion_silent.mp4')); ap.add_argument('--out', default=os.path.join(HERE, 'ad-design-v5-final.mp4'))
     ap.add_argument('--music-gain', type=float, default=-10.0, help='dB, réglage fin du niveau de la musique')
     ap.add_argument('--music', default=os.path.join(HERE, 'audio/music_A_corporate.wav'), help='piste musicale de 45 s calée sur 120 BPM (A_corporate ou B_elegant)')
     ap.add_argument('--sfx-gain', type=float, default=0.3, help='niveau des effets sonores (0,45 pour une version plus posée)'); a = ap.parse_args()
@@ -83,7 +76,7 @@ def main():
     mix = mu2 + sf * a.sfx_gain + np.stack([vo, vo], 1) * 1.0
     raw = tempfile.mktemp(suffix='.wav')
     with wave.open(raw, 'w') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(mix * 0.5, -1, 1) * 32767).astype('<i2').tobytes())      # marge avant normalisation
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'video_v5_silent.mp4'), '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-af', 'loudnorm=I=-15:TP=-3:LRA=9,aresample=44100,alimiter=limit=0.7:level=disabled', '-c:a', 'aac', '-b:a', '320k', '-t', str(DUR), '-movflags', '+faststart', a.out], check=True)
     if os.environ.get('KEEP_RAW'): os.replace(raw, os.environ['KEEP_RAW'])
     else: os.remove(raw)

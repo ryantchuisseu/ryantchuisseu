@@ -3,10 +3,10 @@
    AD DESIGN — V5 · moteur d'animation déterministe
    Tout l'état visuel est une fonction pure du temps : render(t).
    ===================================================================== */
-const W = 1080, H = 1920, FPS = 30, DURATION = 48;
+const W = 1080, H = 1920, FPS = 30, DURATION = Math.ceil(TL.end * 30) / 30;
 const BPM = 120, BEAT = 60 / BPM, BAR = BEAT * 4;           // 0,5 s / 2 s : le temps 1 tombe à t = 0
 const Q = new URLSearchParams(location.search);
-const CFG = { wa: Q.get('wa') || '' };                         // numéro WhatsApp réel (jamais inventé)
+const CFG = { wa: Q.get('wa') || '', stock: Q.get('stock') === '1' };                         // numéro WhatsApp réel (jamais inventé)
 
 /* ---------- maths & easings ---------- */
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -167,13 +167,24 @@ class BrowserMockup {
   }
 }
 
+/* ---------- chronologie calée sur la voix (timeline.js) ---------- */
+const WRP = pts => u => {                                           // temps local → temps d'animation d'origine (interpolation linéaire par morceaux)
+  if (u <= pts[0][0]) return pts[0][1] + (u - pts[0][0]);
+  for (let i = 1; i < pts.length; i++) if (u <= pts[i][0]) { const [a, b] = pts[i - 1], [c, d] = pts[i]; return b + (d - b) * (u - a) / (c - a); }
+  const [a, b] = pts[pts.length - 1]; return b + (u - a);
+};
+const SCN = ['hook', 'probleme', 'solution', 'siteA', 'siteD', 'siteB', 'siteC', 'confiance', 'essentiel', 'pro', 'surmesure', 'cta'];
+const sl = id => (SCN[SCN.indexOf(id) + 1] ? TL.t[SCN[SCN.indexOf(id) + 1]] : TL.end) - TL.t[id];        // durée d'une scène
+const lr = (id, n) => TL.L[n] - TL.t[id];                                                                    // début de la phrase n, relatif à la scène
+const le = (id, n) => TL.LE[n] - TL.t[id];                                                                   // fin de la phrase n, relative à la scène
+const T0 = id => TL.t[id], T1 = id => TL.t[SCN[SCN.indexOf(id) + 1]] ?? TL.end;
 /* ---------- moteur de scènes et transitions ---------- */
 const scenes = [];
 function defScene(id, t0, t1, o) {
   const root = el('div', 'scene'), bg = new BackgroundAnimator(root, PAL[o.pal || 'night']), cam = el('div', 'cam');
   root.appendChild(cam); stage.appendChild(root);
   const api = o.build(cam, root) || {};
-  scenes.push({ id, t0, t1, root, bg, cam, trans: o.trans || 'cut', tr: o.tr || .45, update: (o.ts && api.update) ? (t, u) => api.update(t, u * o.ts) : api.update, tx: o.tx, ty: o.ty });
+  scenes.push({ id, t0, t1, root, bg, cam, trans: o.trans || 'cut', tr: o.tr || .45, update: api.update && (o.warp ? (t, u) => api.update(t, o.warp(u)) : o.ts ? (t, u) => api.update(t, u * o.ts) : api.update), tx: o.tx, ty: o.ty });
 }
 const flash = el('div', '', 'position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff,#ffb7a8 45%,#9b7bff);opacity:0;pointer-events:none;z-index:999');
 function applyTrans(s, t) {

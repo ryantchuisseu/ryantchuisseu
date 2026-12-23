@@ -4,7 +4,8 @@
 /* socle commun des 4 plans « réalisations » : légende fixe, fenêtre, pastille de mention, numéro fantôme */
 function siteBase(cam, S, animateCaption) {
   const at = animateCaption ? { a: .1, b: .22, c: .34, d: .46 } : { a: -9, b: -9, c: -9, d: -9 };
-  const cap = new KineticText(cam, { top: 228, size: 58, lh: 1.04, words: [
+  const cap = new KineticText(cam, { top: 228, size: 58, lh: 1.04, words: animateCaption ? [
+    { t: 'DÉCOUVREZ', at: at.a, mode: 'mask', dur: .32, br: 1 }, { t: 'NOS', at: at.b, mode: 'slideL', dur: .3 }, { t: 'PROJETS.', at: at.c, mode: 'punch', dur: .3, color: CORAL }] : [
     { t: 'DES SOLUTIONS WEB', at: at.a, mode: 'mask', dur: .32, br: 1 }, { t: 'POUR', at: at.b, mode: 'slideL', dur: .3 }, { t: 'DIFFÉRENTS', at: at.c, mode: 'snap', dur: .3 }, { t: 'BESOINS.', at: at.d, mode: 'punch', dur: .3, color: CORAL }] });
   const ghost = ghostNumber(cam, S.num, 1210); cam.appendChild(ghost);
   const lay1 = el('div', 'abs', `left:120px;top:430px;width:880px;height:660px;border-radius:30px;background:${S.c1};opacity:0`);
@@ -18,7 +19,7 @@ function siteBase(cam, S, animateCaption) {
 const pillAnim = (p, u, t0, out) => { const q = E.out3(clamp((u - t0) / .35)); p.style.clipPath = `inset(0 ${(1 - q) * 100}% 0 0)`; p.style.opacity = q > 0 ? (out === undefined ? 1 : 1 - out) : 0; };
 
 /* ---------- 04A — CAMEROUN 360 (11–13 s) ---------- */
-defScene('siteA', 11, 13, { pal: 'green', trans: 'zoom', tr: .4, build(cam) {
+defScene('siteA', T0('siteA'), T1('siteA'), { ts: 2 / sl('siteA'), pal: 'green', trans: 'zoom', tr: .4, build(cam) {
   const S = { num: '01', c1: 'rgba(240,180,41,.55)', c2: 'rgba(106,72,208,.55)', url: 'cameroun360.vercel.app', img: 'assets/cameroun360.jpg', name: 'CAMEROUN 360', tag: 'SITE VITRINE', accent: '#f0b429' };
   const B = siteBase(cam, S, true), mw = B.mw;
   const sp = spotlight(mw.pg, sx(70), sx(950), sx(800), sx(416));
@@ -38,8 +39,8 @@ defScene('siteA', 11, 13, { pal: 'green', trans: 'zoom', tr: .4, build(cam) {
 } });
 
 /* ---------- 04B — FORMATION CLAUDE (13–15 s) ---------- */
-defScene('siteB', 13, 15, { pal: 'mint', trans: 'slideDiag', tr: .45, build(cam) {
-  const S = { num: '02', c1: 'rgba(76,195,138,.5)', c2: 'rgba(106,72,208,.55)', url: 'formation-claude.vercel.app', img: 'assets/formation.jpg', name: 'FORMATION CLAUDE', tag: 'PLATEFORME DE FORMATION', accent: '#4cc38a', pillSize: 32 };
+defScene('siteB', T0('siteB'), T1('siteB'), { ts: 2 / sl('siteB'), pal: 'mint', trans: 'slideDiag', tr: .45, build(cam) {
+  const S = { num: '03', c1: 'rgba(76,195,138,.5)', c2: 'rgba(106,72,208,.55)', url: 'formation-claude.vercel.app', img: 'assets/formation.jpg', name: 'FORMATION CLAUDE', tag: 'PLATEFORME DE FORMATION', accent: '#4cc38a', pillSize: 32 };
   const B = siteBase(cam, S, false), mw = B.mw;
   const bd = bands(mw.pg, 'assets/formation.jpg', SITE_W, sx(70), sx(3085), sx(800), sx(390), 4, '#fff6e5'); bd.wrap.style.opacity = 0;
   const cells = []; for (let i = 0; i < 30; i++) { const c = el('div', 'abs', `left:${(i % 6) * 150}px;top:${Math.floor(i / 6) * 131}px;width:151px;height:132px;background:linear-gradient(135deg,#0d1445,#1b2a8f)`); mw.view.appendChild(c); cells.push(c); }
@@ -58,8 +59,8 @@ defScene('siteB', 13, 15, { pal: 'mint', trans: 'slideDiag', tr: .45, build(cam)
 } });
 
 /* ---------- 04C — TIMAINI COURSES (15–17 s) ---------- */
-defScene('siteC', 15, 17, { pal: 'blue', trans: 'wipeUp', tr: .4, build(cam) {
-  const S = { num: '03', c1: 'rgba(255,138,31,.55)', c2: 'rgba(106,72,208,.55)', url: 'timaini-courses.vercel.app', img: 'assets/daryl.jpg', name: 'TIMAINI COURSES', tag: 'PROJET DE DÉMONSTRATION', accent: '#ffb06b', pillSize: 30 };
+defScene('siteC', T0('siteC'), T1('siteC'), { ts: 2 / sl('siteC'), pal: 'blue', trans: 'wipeUp', tr: .4, build(cam) {
+  const S = { num: '04', c1: 'rgba(255,138,31,.55)', c2: 'rgba(106,72,208,.55)', url: 'timaini-courses.vercel.app', img: 'assets/daryl.jpg', name: 'TIMAINI COURSES', tag: 'PROJET DE DÉMONSTRATION', accent: '#ffb06b', pillSize: 30 };
   const B = siteBase(cam, S, false), mw = B.mw;
   const strip = el('div', 'abs', `left:${sx(80)}px;top:${sx(966)}px;width:${sx(780)}px;height:${sx(256)}px;overflow:hidden;background:#ede1d5`); mw.pg.appendChild(strip);
   const track = el('div', 'abs', `left:0;top:0;width:${sx(780) * 3}px;height:${sx(256)}px`); strip.appendChild(track);
@@ -86,8 +87,8 @@ defScene('siteC', 15, 17, { pal: 'blue', trans: 'wipeUp', tr: .4, build(cam) {
 } });
 
 /* ---------- 04D — PORTFOLIO RYAN (17–19 s) ---------- */
-defScene('siteD', 17, 19, { pal: 'lime', trans: 'rotate', tr: .45, build(cam) {
-  const S = { num: '04', c1: 'rgba(200,244,50,.5)', c2: 'rgba(106,72,208,.55)', url: 'ryantchuisseu.vercel.app', img: 'assets/portfolio.jpg', name: 'PORTFOLIO RYAN', tag: 'PROJET PERSONNEL', accent: '#c8f432' };
+defScene('siteD', T0('siteD'), T1('siteD'), { ts: 2 / sl('siteD'), pal: 'lime', trans: 'rotate', tr: .45, build(cam) {
+  const S = { num: '02', c1: 'rgba(200,244,50,.5)', c2: 'rgba(106,72,208,.55)', url: 'ryantchuisseu.vercel.app', img: 'assets/portfolio.jpg', name: 'PORTFOLIO RYAN', tag: 'PROJET PERSONNEL', accent: '#c8f432' };
   const B = siteBase(cam, S, false), mw = B.mw;
   const bd = bands(mw.pg, 'assets/portfolio.jpg', SITE_W, sx(60), sx(1375), sx(820), sx(520), 5, '#eeefe9'); bd.wrap.style.opacity = 0;
   const chips = ['POWER BI', 'EXPLAINABLE AI', 'WEBSITES'].map((tx, i) => { const c = el('div', 'abs', `left:0;top:${520 + i * 190}px;padding:14px 30px;border-radius:40px;background:#c8f432;color:#101820;font-weight:900;font-size:36px;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.4)`, tx); cam.appendChild(c); return c; });
@@ -106,7 +107,7 @@ defScene('siteD', 17, 19, { pal: 'lime', trans: 'rotate', tr: .45, build(cam) {
 } });
 
 /* ---------- SÉQUENCE 05 — CONFIANCE (19–22 s) ---------- */
-defScene('confiance', 19, 22, { pal: 'violet', trans: 'circle', tx: 540, ty: 900, tr: .5, build(cam) {
+defScene('confiance', T0('confiance'), T1('confiance'), { warp: WRP([[0, 0], [1.4, 1.3], [sl('confiance'), 2.1]]), pal: 'violet', trans: 'circle', tx: 540, ty: 900, tr: .5, build(cam) {
   const wrap = el('div', 'abs', 'inset:0;perspective:1800px'); cam.appendChild(wrap);
   const cd = el('div', 'abs', 'inset:0;transform-style:preserve-3d'); wrap.appendChild(cd);
   const card = el('div', 'glass', 'left:70px;top:500px;width:940px;height:690px;border-radius:44px;background:rgba(255,255,255,.1)'); cd.appendChild(card);
@@ -115,9 +116,10 @@ defScene('confiance', 19, 22, { pal: 'violet', trans: 'circle', tx: 540, ty: 900
   const minis = SRC.map(([url, img], i) => { const m = new BrowserMockup(cd, { x: POS[i][0], y: POS[i][1], w: 400, h: 300, url, img: `assets/${img}.jpg` }); m.win.style.borderRadius = '18px'; return m; });
   const num = el('div', 'abs', 'left:0;width:1080px;top:232px;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:1;color:#fff;white-space:nowrap', '<span class="n" style="font-size:180px;color:#ff6f7d">0</span><span style="font-size:56px;margin-left:18px">RÉALISATIONS</span>'); cam.appendChild(num);
   const nn = num.querySelector('.n');
-  const txt = new KineticText(cam, { top: 1240, size: 62, lh: 1.02, words: [
-    { t: 'LA CONFIANCE SE', at: .7, mode: 'mask', dur: .35, br: 1, out: { at: 2.6, mode: 'left' } }, { t: 'CONSTRUIT', at: .85, mode: 'slideL', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET', at: .97, mode: 'snap', dur: .3, br: 1, color: CORAL, out: { at: 2.6, mode: 'left' } },
-    { t: 'APRÈS', at: 1.15, mode: 'mask', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'PROJET.', at: 1.27, mode: 'punch', dur: .3, color: CORAL, out: { at: 2.6, mode: 'left' } }] });
+  const txt = new KineticText(cam, { top: 1240, size: 70, lh: 1.02, words: [
+    { t: 'LEUR', at: .7, mode: 'mask', dur: .35, out: { at: 2.6, mode: 'left' } }, { t: 'CONFIANCE', at: .85, mode: 'slideL', dur: .3, br: 1, color: CORAL, out: { at: 2.6, mode: 'left' } },
+    { t: 'COMPTE', at: 1.0, mode: 'snap', dur: .3, out: { at: 2.6, mode: 'left' } }, { t: 'POUR', at: 1.12, mode: 'mask', dur: .3, out: { at: 2.6, mode: 'left' } },
+    { t: 'NOUS.', at: 1.24, mode: 'punch', dur: .3, color: CORAL, out: { at: 2.6, mode: 'left' } }] });
   const us = document.createElementNS(svgNS, 'svg'); us.setAttribute('viewBox', '0 0 1080 1920'); us.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px';
   const up = document.createElementNS(svgNS, 'path'); up.setAttribute('d', 'M300 1440 C460 1424,640 1456,800 1436'); up.setAttribute('pathLength', '1'); up.setAttribute('fill', 'none'); up.setAttribute('stroke', CORAL); up.setAttribute('stroke-width', '9'); up.setAttribute('stroke-linecap', 'round'); us.appendChild(up); cam.appendChild(us);
   return { update(t, u) {

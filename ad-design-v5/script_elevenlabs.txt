@@ -1,19 +1,19 @@
-SCRIPT VOIX OFF — AD DESIGN (48 s) — VERSION ELEVENLABS
-Une phrase par fichier, numérotée de 01 à 15 (01.mp3 ... 15.mp3).
+SCRIPT VOIX OFF — AD DESIGN — pour ElevenLabs
+COPIER SEULEMENT LES 15 LIGNES CI-DESSOUS (sans les numéros, sans ce titre). Une ligne = une phrase.
 Réglages conseillés : modèle Multilingual v2 · stabilité ~45 % · similarité ~75 % · style 0-15 %
 
-01. Votre projet mérite un site professionnel.
-02. Vos clients vous cherchent en ligne. Que trouvent-ils sur vous ?
-03. Vos services, vos offres, vos coordonnées.
-04. AD Design crée votre site web. Une vitrine pour votre activité.
-05. Découvrez quelques-uns de nos projets.
-06. Des sites adaptés à différents besoins : formation, présentation, commerce en ligne.
-07. Leur confiance compte pour nous.
-08. Essentiel, dès cent cinquante mille francs CFA.
-09. Un site pro, adapté à votre activité, compatible mobile.
-10. Pro : deux cent mille francs CFA.
-11. Jusqu'à douze pages, logo, domaine et hébergement un an.
-12. Sur mesure, sur devis.
-13. Boutique en ligne, plateforme de formation, espace membres.
-14. À partir de cent cinquante mille francs CFA.
-15. Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.
+Votre projet mérite un site professionnel.
+Vos clients vous cherchent en ligne. Que trouvent-ils sur vous ?
+Vos services, vos offres, vos coordonnées.
+AD Design crée votre site web. Une vitrine pour votre activité.
+Découvrez quelques-uns de nos projets.
+Des sites adaptés à différents besoins : formation, présentation, commerce en ligne.
+Leur confiance compte pour nous.
+Essentiel, dès cent cinquante mille francs CFA.
+Un site pro, adapté à votre activité, compatible mobile.
+Pro : deux cent mille francs CFA.
+Jusqu'à douze pages, logo, domaine et hébergement un an.
+Sur mesure, sur devis.
+Boutique en ligne, plateforme de formation, espace membres.
+À partir de cent cinquante mille francs CFA.
+Écrivez-nous sur WhatsApp. AD Design, parlons de votre projet.
